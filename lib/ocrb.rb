@@ -19,6 +19,13 @@ module Ocrb
       end
     end
 
+    class Auge
+      def extract(image_path, prompt)
+        result, = Open3.capture2('auge', '--ocr', '--langs', prompt, image_path)
+        result
+      end
+    end
+
     class OpenAi
       def initialize(
         # url: 'http://localhost:11434/v1',

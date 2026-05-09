@@ -50,6 +50,18 @@ text = Ocrb.run(
 )
 ```
 
+Or Auge:
+
+```ruby
+require "ocrb"
+
+text = Ocrb.run(
+  "receipt.jpg",
+  "zh-Hans", # language, can be en/zh-Hans/ja... or mixed
+  extractor: Ocrb::Extractors::Auge.new
+)
+```
+
 You can also resize the image before OCR by passing a resizer:
 
 ```ruby
